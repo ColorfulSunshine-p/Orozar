@@ -1,0 +1,22 @@
+# Gradle & Build Outputs
+.gradle/
+build/
+**/build/
+out/
+
+# Minecraft Dev Run Directories & Orozar Runtime Cache
+run/
+**/run/
+.orozar/
+
+# IDEs & OS Files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db

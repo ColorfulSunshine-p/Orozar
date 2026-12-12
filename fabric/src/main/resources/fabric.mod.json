@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "orozar",
+  "version": "${version}",
+  "name": "Orozar",
+  "description": "Vulkan 1.2+ compute and three-tier Java 25 bytecode engine for Minecraft terrain, biome and LOD world generation. Zero required mods.",
+  "authors": [
+    "Orozar contributors"
+  ],
+  "contact": {},
+  "license": "LGPL-3.0-or-later",
+  "icon": "assets/orozar/icon.png",
+  "environment": "*",
+  "mixins": [
+    "orozar.mixins.json"
+  ],
+  "entrypoints": {
+    "main": [
+      "dev.orozar.fabric.OrozarFabricInit"
+    ]
+  },
+  "depends": {
+    "minecraft": ">=26.1",
+    "fabricloader": ">=0.19.0",
+    "java": ">=25"
+  },
+  "suggests": {
+    "c2me": "*",
+    "scalablelux": "*",
+    "lithium": "*",
+    "sodium": ">=0.8.0",
+    "yet_another_config_lib_v3": ">=3.9.0",
+    "distanthorizons": "*",
+    "voxy": "*",
+    "spark": "*"
+  },
+  "breaks": {
+    "c2me-ocl": "*"
+  }
+}

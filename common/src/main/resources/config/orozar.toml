@@ -1,0 +1,48 @@
+# Orozar worldgen compute engine — config/orozar.toml
+# Reference defaults for Minecraft 26.1+ (unobfuscated) on Fabric & NeoForge.
+# This file is generated on first launch; edit it directly or via the in-game
+# settings screen. Unknown keys are preserved by the comment-aware TOML parser.
+
+[general]
+    # Master toggle. false bypasses Orozar and falls back to vanilla evaluation.
+    enabled = true
+    # AUTO | VULKAN | CPU_SIMD | CPU_SCALAR
+    preferred_backend = "AUTO"
+    # Accelerate ChunkStatus.BIOMES and radial /locate Explorer Map searches.
+    accelerate_biomes_and_locate = true
+
+[vulkan]
+    # auto | index ("0") | name ("RTX")
+    device_selector = "auto"
+    # Hard VMA cap on SSBO + FFM staging memory, in MiB (16..256).
+    max_vram_mb = 48
+    # Upper chunk ceiling per dispatch (2..128).
+    max_batch_chunks = 48
+    # EMA VkQueryPool dispatch duration target in ms (1.0..15.0).
+    target_dispatch_ms = 6.0
+    # Max microseconds spent coalescing concurrent worker tasks (100..5000).
+    coalesce_window_micros = 650
+    # Compile SPIR-V asynchronously while CPU HiddenClass serves spawn chunks.
+    async_pipeline_warmup = true
+    # Rescue in-flight chunks to CPU after VK_ERROR_DEVICE_LOST / OS sleep.
+    auto_recover_device_lost = true
+    # UUID-validated VkPipelineCache in .orozar/cache/.
+    pipeline_disk_cache = true
+
+[cpu_fallback]
+    # Uses jdk.incubator.vector when --add-modules is present; else scalar 4x unroll.
+    enable_vector_simd = true
+
+[precision]
+    # STRICT_PARITY | FAST_HYBRID
+    worldgen_mode = "STRICT_PARITY"
+    # FAST_HYBRID | STRICT_PARITY
+    lod_api_mode = "FAST_HYBRID"
+    # Band around density = 0 that triggers fp64 micro-voxel verification.
+    zero_cross_epsilon = 0.00025
+
+[compatibility]
+    # Dimension IDs forced onto vanilla DensityFunction evaluation.
+    dimension_blacklist = []
+    # Single-line hardware-classified telemetry on the client F3 screen.
+    expose_f3_overlay = true

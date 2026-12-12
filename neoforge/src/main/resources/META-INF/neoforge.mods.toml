@@ -1,0 +1,44 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "LGPL-3.0-or-later"
+issueTrackerURL = "https://github.com/orozar/orozar/issues"
+
+[[mods]]
+modId = "orozar"
+version = "${version}"
+displayName = "Orozar"
+description = '''Vulkan 1.2+ compute and three-tier Java 25 bytecode engine for Minecraft terrain, biome and LOD world generation. Zero required mods.'''
+
+[[mixins]]
+config = "orozar.mixins.json"
+
+[[dependencies.orozar]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[26.1,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+# Optional client GUI hooks. Activated only by isolated dev.orozar.compat.* bridges.
+[[dependencies.orozar]]
+    modId = "sodium"
+    type = "optional"
+    versionRange = "[0.8.0,)"
+    side = "CLIENT"
+
+[[dependencies.orozar]]
+    modId = "yet_another_config_lib_v3"
+    type = "optional"
+    versionRange = "[3.9.0,)"
+    side = "CLIENT"
+
+[[dependencies.orozar]]
+    modId = "spark"
+    type = "optional"
+    versionRange = "*"
+    side = "BOTH"
+
+[[dependencies.orozar]]
+    modId = "c2me_ocl"
+    type = "incompatible"
+    reason = "Both Orozar and C2ME-OpenCL accelerate the NOISE/BIOMES GPU worldgen pipeline."
